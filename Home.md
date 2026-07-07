@@ -2,7 +2,7 @@
 
 # Ephemeral Action Runner
 
-![Ephemeral Action Runner banner](docs/assets/brand/epar-banner.jpg)
+![Ephemeral Action Runner banner](assets/brand/epar-banner.jpg)
 
 Ephemeral Action Runner (EPAR) keeps a warm pool of disposable GitHub Actions self-hosted runners on your own machine.
 
