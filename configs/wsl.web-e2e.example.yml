@@ -1,0 +1,85 @@
+github:
+  appId: 123456
+  organization: your-org
+  privateKeyPath: ~/.config/ephemeral-action-runner/github-app.pem
+  apiBaseUrl: https://api.github.com
+  webBaseUrl: https://github.com
+
+image:
+  sourceType: rootfs-tar
+  sourceImage: work/images/ubuntu-24.04-clean.rootfs.tar
+  outputImage: work/images/epar-ubuntu-24-wsl-web-e2e.tar
+  upstreamDir: third_party/runner-images
+  upstreamLock: third_party/runner-images.lock
+  runnerVersion: latest
+  updateFrequency: weekly
+  updateTime: "07:00"
+  customInstallScripts:
+    - scripts/guest/ubuntu/install-web-e2e.sh
+
+pool:
+  instances: 1
+  # Must be unique for this machine/config within the GitHub organization.
+  namePrefix: CHANGE-ME-unique-machine-prefix
+  replacementRetryInitialSeconds: 15
+  replacementRetryMaxSeconds: 1800
+  replacementRetryMultiplier: 2
+  replacementRetryJitterPercent: 20
+
+storage:
+  minimumFree: 1GiB
+  gracePeriod: 168h
+  keepPrevious: 0
+  automaticHousekeeping: conservative
+  buildCacheLimit: 20GiB
+  goCacheLimit: 10GiB
+
+logging:
+  directory: work/logs
+  level: info
+  managerSinks: [console]
+  managerConsoleFormat: text
+  managerConsoleTextFormat: "{time} [{level}] {message}"
+  managerFileFormat: json
+  transcriptSinks: [file]
+  transcriptConsoleFormat: text
+  maxFileSizeMiB: 100
+  maxBackups: 3
+  compressBackups: true
+  retentionEnabled: true
+  retentionMaxTotalMiB: 1024
+  managerMaxAgeDays: 14
+  instanceMaxAgeDays: 14
+  buildMaxAgeDays: 14
+  errorMaxAgeDays: 30
+  benchmarkMaxAgeDays: 90
+  retentionIntervalMinutes: 60
+
+runner:
+  group: your-runner-group
+  labels: [self-hosted, linux, X64, epar-wsl-ubuntu-24.04-web-e2e]
+  includeHostLabel: true
+  ephemeral: true
+
+security:
+  runnerGroup:
+    enforcement: enforce
+    requireExplicitGroup: true
+    requireNonDefaultGroup: true
+    requiredRepositoryAccess: selected
+    requirePublicRepositoriesDisabled: true
+
+provider:
+  type: wsl
+  sourceImage: work/images/epar-ubuntu-24-wsl-web-e2e.tar
+  network: default
+  installRoot: work/wsl
+
+docker:
+  registryMirrors:
+    # - https://mirror.example.test
+
+timeouts:
+  bootSeconds: 180
+  githubOnlineSeconds: 180
+  commandSeconds: 900

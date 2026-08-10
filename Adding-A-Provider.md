@@ -1,9 +1,22 @@
-<!-- Generated from docs/providers/adding-provider.md. Edit the main repository docs, not the wiki copy. -->
+<!-- Generated from docs/development/adding-provider.md. Edit the main repository docs, not the wiki copy. -->
 
 # Adding A Provider
 
-Providers implement the shared interface in `internal/provider`. The controller expects a provider to clone or create an instance, start it, execute guest commands, return an address when available, stop/delete it, and list existing instances for prefix-safe cleanup. Tart, WSL, and Docker-DinD are the current examples of that boundary.
+Read [Development and Extension Principles](Development-Principles) and [Design](Design).
 
-Keep provider behavior idempotent where possible. Cleanup must only remove instances whose names match `pool.namePrefix`.
+Put provider commands and host integration in `internal/provider/<provider>`. Shared onboarding, naming, image, pool lifecycle, GitHub, state, capacity, and retention behavior stays in its common package.
 
-Use provider-specific docs for host setup, image format, and isolation caveats. New providers should also document whether runner liveness uses systemd or the PID-file fallback in `/opt/epar/check-runner.sh`.
+The registry currently accepts four provider identities at runtime and configuration. Docker Sandboxes is the primary onboarding path; Docker Container and WSL2 are compatibility providers revealed by `C. Show compatibility providers`; Tart remains registered only so existing configurations can keep runtime and exact cleanup behavior, and it is retired from onboarding. A new provider must not bypass this tiered wizard contract or silently become a fallback.
+
+A provider is complete only when it:
+
+- Registers its constructor, configuration rules, prerequisite strategy, onboarding strategy, host-trust applicability, review contribution, reusable-artifact capabilities, and platform status in the provider registry.
+- Implements every required lifecycle, exact inventory, artifact-requirement, storage-surface, ownership receipt, and crash-recovery contract without silent fallback.
+- Uses the wizard’s complete machine-derived prefix and the shared `pool.RunnerName` format.
+- Preserves strict `pool.instances`, durable exact identities, quarantine on uncertainty, resumable cleanup, diagnostics, and replacement.
+- Reuses Catthehacker defaults when it consumes Docker runner images, unless an intentional exception is documented and tested.
+- Adds provider contract tests, configuration and wizard tests, race tests, wrapper checks, and relevant live-platform evidence.
+
+Prefer an existing onboarding strategy when the provider has the same domain behavior. Docker-image consumers normally reuse the Catthehacker strategy, including image profiles and estimates; the common wizard supplies empty custom scripts, the default update policy, and host-trust defaults according to provider applicability without additional prompts. Add a new typed strategy only when the provider requires different inputs or artifact behavior; the common wizard continues to own prompts, section history, `0` and `/back` navigation, review, and final creation. A provider still needs an explicit generated-configuration renderer until configuration serialization is consolidated, and its output must be compared with the shared manager path and an established provider.
+
+Provider cleanup must target exact identities and record enough immutable evidence for common startup housekeeping to distinguish current, superseded, incomplete, and unknown resources. Never replace an unavailable exact operation with a prefix deletion, wildcard, broad prune, reset, or deletion of an unknown/shared resource.
