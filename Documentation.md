@@ -21,7 +21,7 @@ Four provider identities remain accepted at runtime, while three are onboarding-
 
 - [Operations](Operations): supervision, capacity, cleanup, recovery, and maintenance.
 - [Troubleshooting](Troubleshooting): symptom-first diagnostics.
-- [Logging](Logging) and [Storage](Storage): retention, capacity, and exact cleanup boundaries.
+- [Logging](Logging), [Storage](Storage), and [Generated files and recovery](Generated-Files-and-Recovery): retention, capacity, directory ownership, safe deletion, exact reset, and cleanup boundaries.
 - [Image customization](Image-Build): build layers and custom install scripts.
 - [Docker Sandboxes templates](Docker-Sandboxes-Template): build, verify, import, size, and retain exact templates.
 - [Cross-architecture containers](Cross-Architecture-Containers): image platforms, emulation, labels, and verification.

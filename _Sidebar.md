@@ -24,6 +24,7 @@
 - [Logging](Logging)
 - [Observability Examples](Observability-Examples)
 - [Storage](Storage)
+- [Generated files and recovery](Generated-Files-and-Recovery)
 - [Troubleshooting](Troubleshooting)
 - [Security](Security)
 
